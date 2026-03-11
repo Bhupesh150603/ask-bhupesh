@@ -1,6 +1,5 @@
 # Ask Bhupesh — AI Chat Assistant
 
-A personal AI chatbot built by **Bhupesh**, powered by [xAI's Grok](https://x.ai) and a Python Flask backend.
 
 ## Tech Stack
 
