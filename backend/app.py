@@ -23,7 +23,7 @@ def chat():
         "Content-Type": "application/json"
     }
     payload = {
-        "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "model": "openai/gpt-oss-20b",
         "messages": messages,
         "max_tokens": 1024
     }
@@ -39,6 +39,12 @@ def chat():
 
     reply = res.json()["choices"][0]["message"]["content"]
     return jsonify({"reply": reply})
+
+@app.route("/models")
+def list_models():
+    headers = {"Authorization": f"Bearer {GROQ_API_KEY}"}
+    res = requests.get("https://api.groq.com/openai/v1/models", headers=headers)
+    return res.json()
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
